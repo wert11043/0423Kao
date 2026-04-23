@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eltrombopag in Severe Aplastic Anemia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;600;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#b91c1c;--red-light:#fff1f1;--red-mid:#fecaca;
+  --blue:#1d4ed8;--blue-light:#eff6ff;
+  --green:#166534;--green-light:#f0fdf4;
+  --gold:#92400e;--gold-light:#fffbeb;
+  --bg:#fafaf7;--text:#111;--muted:#6b7280;--border:#e5e7eb;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+
+/* PROGRESS */
+#prog{position:fixed;top:0;left:0;height:3px;background:var(--red);z-index:200;transition:width .1s;width:0}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:5rem 2rem 4rem;max-width:900px;margin:0 auto}
+.kicker{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:1.2rem}
+.hero h1{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(2.45rem,6vw,4.6rem);line-height:1.08;margin-bottom:1.4rem}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero-lead{font-size:1.1rem;color:var(--muted);max-width:690px;line-height:1.78;margin-bottom:2.6rem}
+.scroll-cue{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;font-size:.82rem;color:var(--muted)}
+.scroll-cue::before{content:'';display:block;width:1px;height:48px;background:linear-gradient(var(--muted),transparent)}
+
+/* SECTIONS */
+.sec{max-width:900px;margin:0 auto;padding:5rem 2rem}
+.sec-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:.6rem}
+.sec h2{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.18;margin-bottom:1rem}
+.lead{font-size:1.05rem;color:var(--muted);line-height:1.75;margin-bottom:2rem;max-width:720px}
+hr.div{border:none;border-top:1px solid var(--border)}
+
+/* PROSE */
+.prose{font-size:1rem;line-height:1.85;color:#222}
+.prose p{margin-bottom:1.1rem}
+.callout{border-left:4px solid var(--red);background:var(--red-light);padding:.9rem 1.2rem;margin:1.5rem 0;border-radius:0 8px 8px 0;font-size:.95rem;line-height:1.6}
+.callout strong{color:#7f1d1d}
+.big-quote{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(1.35rem,3vw,2rem);line-height:1.45;border-left:5px solid var(--red);padding-left:1.4rem;margin:2.5rem 0;color:var(--text)}
+code{background:#f3f4f6;padding:.1em .35em;border-radius:4px;font-size:.85em;font-family:'Space Grotesk',monospace}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.rev.on{opacity:1;transform:none}
+
+/* CARDS */
+.stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.2rem;margin:2rem 0}
+.stat-box{text-align:center;padding:1.4rem 1rem;border:1px solid var(--border);border-radius:12px;background:#fff}
+.stat-box .num{font-family:'Space Grotesk',monospace;font-size:2.55rem;font-weight:700;line-height:1;color:var(--red);display:block}
+.stat-box .lbl{font-size:.8rem;color:var(--muted);margin-top:.35rem;line-height:1.35}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin:1.5rem 0}
+@media(max-width:680px){.two-col{grid-template-columns:1fr}}
+.col-card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.2rem}
+.col-card.soft{background:var(--gold-light)}
+.col-card.blue{background:var(--blue-light)}
+.col-card.green{background:var(--green-light)}
+.col-card h4{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:.5rem}
+.col-card p,.col-card li{font-size:.9rem;line-height:1.62}
+.col-card ul{padding-left:1.1rem}
+.source-note{font-size:.72rem;color:var(--muted);line-height:1.45;margin-top:.8rem}
+
+/* TABLE */
+.mini-table{width:100%;border-collapse:collapse;margin:1.5rem 0;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+.mini-table th,.mini-table td{border-bottom:1px solid var(--border);padding:.8rem .9rem;text-align:left;vertical-align:top;font-size:.86rem;line-height:1.55}
+.mini-table th{background:#f9fafb;font-weight:700;color:#374151}
+.mini-table tr:last-child td{border-bottom:none}
+
+/* IMAGE */
+.image-frame{background:#fff;border:1px solid var(--border);border-radius:16px;padding:1rem;margin:1.5rem 0}
+.image-frame img{width:100%;display:block;border-radius:10px;object-fit:contain;max-height:420px}
+.caption{font-size:.75rem;color:var(--muted);margin-top:.7rem;line-height:1.45}
+
+/* TPO SIM */
+.sim-box{background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.75rem;margin:2rem 0}
+.sim-box h3{font-size:.95rem;font-weight:700;margin-bottom:.35rem}
+.sim-box .hint{font-size:.85rem;color:var(--muted);margin-bottom:1.4rem}
+.slider-row{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
+.slider-row label{font-size:.85rem;font-weight:600;min-width:90px}
+input[type=range]{flex:1;accent-color:var(--red);cursor:pointer}
+.slider-val{font-family:'Space Grotesk',monospace;font-size:.88rem;font-weight:700;color:var(--red);min-width:105px;text-align:right}
+.bar-track{height:12px;background:#f3f4f6;border-radius:6px;overflow:hidden;flex:1}
+.bar-fill{height:100%;border-radius:6px;transition:width .5s cubic-bezier(.34,1.56,.64,1)}
+.bar-fill.plt{background:#3b82f6}
+.bar-fill.tpo{background:var(--red)}
+.result-row{display:flex;align-items:center;gap:.9rem;margin-bottom:.6rem}
+.result-row .rl{font-size:.82rem;min-width:100px;color:var(--muted)}
+.result-row .rv{font-family:'Space Grotesk',monospace;font-size:.8rem;font-weight:700;min-width:84px;text-align:right}
+.scenario-tag{display:inline-block;margin-top:.75rem;padding:.3rem .8rem;border-radius:20px;font-size:.82rem;font-weight:700}
+.scenario-tag.aa{background:#fee2e2;color:#991b1b}
+.scenario-tag.norm{background:#dcfce7;color:#166534}
+.scenario-tag.et{background:#dbeafe;color:#1e40af}
+.scenario-desc{font-size:.8rem;color:var(--muted);margin-left:.5rem}
+
+/* BINDING */
+.binding-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin:1.5rem 0}
+@media(max-width:620px){.binding-grid{grid-template-columns:1fr}}
+.bcard{background:#fff;border:2px solid var(--border);border-radius:14px;padding:1.4rem;text-align:center;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.bcard:hover,.bcard.active{border-color:var(--red);box-shadow:0 0 0 4px rgba(185,28,28,.07)}
+.bcard h4{font-size:.9rem;font-weight:700;margin-bottom:.4rem}
+.bcard p{font-size:.82rem;color:var(--muted);line-height:1.5}
+#bind-detail{background:#fff;border:1px solid var(--border);border-radius:14px;padding:1.4rem;font-size:.9rem;line-height:1.65;margin-top:1rem}
+
+/* RACE CHART */
+.chart-box{background:#fff;border:1px solid var(--border);border-radius:16px;padding:1.75rem;margin:2rem 0}
+.chart-box h3{font-size:.95rem;font-weight:700;margin-bottom:.25rem}
+.chart-box .ch-sub{font-size:.82rem;color:var(--muted);margin-bottom:1.5rem}
+.bar-group{display:grid;grid-template-columns:180px 1fr;gap:.75rem;align-items:center;margin-bottom:1.2rem}
+@media(max-width:560px){.bar-group{grid-template-columns:1fr;gap:.3rem}}
+.bar-group-lbl{font-size:.85rem;font-weight:600;text-align:right;padding-right:.5rem;line-height:1.3}
+@media(max-width:560px){.bar-group-lbl{text-align:left}}
+.bars{display:flex;flex-direction:column;gap:5px}
+.brow{display:flex;align-items:center;gap:.6rem}
+.bar{height:30px;border-radius:4px;display:flex;align-items:center;padding:0 10px;font-size:.8rem;font-weight:700;color:#fff;white-space:nowrap;min-width:36px;width:0;transition:width 1.3s cubic-bezier(.25,.46,.45,.94)}
+.bar.ist{background:#9ca3af}
+.bar.combo{background:var(--red)}
+.bar-ann{font-size:.75rem;color:var(--muted)}
+.legend{display:flex;gap:1.4rem;margin-top:1rem;flex-wrap:wrap}
+.leg-item{display:flex;align-items:center;gap:.4rem;font-size:.8rem}
+.leg-dot{width:11px;height:11px;border-radius:3px}
+
+/* MECHANISM STEPS */
+.mech-steps{margin:2rem 0}
+.mech-step{display:grid;grid-template-columns:46px 1fr;gap:1rem;margin-bottom:1.5rem;align-items:start}
+.mech-num{width:46px;height:46px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;font-size:1.05rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mech-content h4{font-size:.97rem;font-weight:700;margin-bottom:.2rem}
+.mech-content p{font-size:.88rem;color:var(--muted);line-height:1.6}
+
+/* QUIZ */
+.quiz-sec{background:#18182b;color:#fff;padding:4rem 2rem}
+.quiz-sec.alt{background:#1e1e3a}
+.quiz-inner{max-width:720px;margin:0 auto}
+.q-kicker{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#f59e0b;margin-bottom:.65rem}
+.quiz-inner h3{font-family:'DM Serif Display',Georgia,serif;font-size:1.55rem;line-height:1.3;margin-bottom:.4rem}
+.q-src{font-size:.78rem;color:#9ca3af;margin-bottom:1.75rem}
+.q-text{font-size:.97rem;line-height:1.7;color:#e5e7eb;margin-bottom:1.4rem}
+.q-opts{display:flex;flex-direction:column;gap:.7rem}
+.q-opt{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:.85rem 1rem;cursor:pointer;font-size:.9rem;color:#e5e7eb;text-align:left;transition:background .2s,border-color .2s;display:flex;align-items:flex-start;gap:.7rem;width:100%}
+.q-opt:hover:not(:disabled){background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22)}
+.q-opt .ok{font-weight:700;font-size:.82rem;min-width:1.4em;color:#9ca3af;padding-top:.05em}
+.q-opt.correct{background:rgba(34,197,94,.14);border-color:#22c55e;color:#dcfce7}
+.q-opt.wrong{background:rgba(239,68,68,.14);border-color:#ef4444;color:#fee2e2}
+.q-opt:disabled{cursor:default}
+.q-exp{margin-top:1.2rem;background:rgba(255,255,255,.05);border-radius:10px;padding:1rem 1.2rem;font-size:.87rem;color:#d1d5db;line-height:1.65;display:none}
+.q-exp.show{display:block}
+.q-exp strong{color:#fbbf24}
+
+/* TAKE HOME */
+.th-grid{display:grid;gap:.9rem;margin:2rem 0}
+.th-item{display:flex;gap:1rem;align-items:flex-start;padding:1.2rem;background:#fff;border:1px solid var(--border);border-radius:12px}
+.th-num{font-family:'Space Grotesk',monospace;font-size:1.4rem;font-weight:700;color:var(--red);line-height:1;min-width:1.8rem}
+.th-text{font-size:.95rem;line-height:1.65}
+.refs{padding-left:1.15rem;margin-top:1.4rem}
+.refs li{font-size:.82rem;color:#374151;line-height:1.45;margin-bottom:.55rem}
+
+/* FOOTER */
+footer{text-align:center;padding:2.5rem 2rem;font-size:.8rem;color:var(--muted);border-top:1px solid var(--border)}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="kicker">0423 小組討論 · Eltrombopag 報告</div>
+  <h1>從 <em>TPO receptor</em><br/>看懂 severe aplastic anemia<br/>為什麼加藥有效</h1>
+  <p class="hero-lead">新版剪報的主軸不是單純「升血小板」，而是把 thrombopoietic growth factors、c-MPL 受體、IFN-γ 發炎環境與 RACE trial 串成一條臨床機轉線。</p>
+  <div class="scroll-cue">往下捲動開始</div>
+</section>
+
+<hr class="div">
+
+<!-- ===== OUTLINE ===== -->
+<section class="sec" id="s-outline">
+  <div class="sec-label">Core question</div>
+  <h2 class="rev">今天真正要回答的問題</h2>
+  <p class="lead rev">Aplastic anemia 的根本問題是殘存的 hematopoietic stem / progenitor pool 太少。重點因此不是「platelet 夠不夠」，而是能不能把造血幹細胞池撐回來。</p>
+  <div class="two-col rev">
+    <div class="col-card soft">
+      <h4>報告架構</h4>
+      <ul>
+        <li>Thrombopoietic growth factors 與 TPO/c-MPL 軸線</li>
+        <li>Eltrombopag 的身分、結合位點與臨床意義</li>
+        <li>RACE trial 的 paper 邏輯與結果</li>
+        <li>IFN-γ、TPO receptor 與聯合治療的機轉整合</li>
+      </ul>
+    </div>
+    <div class="col-card blue">
+      <h4>核心判讀</h4>
+      <p>過去 G-CSF、EPO 等 growth factors 沒有明顯改善 SAA 結果，因為它們多半作用在更成熟的 committed progenitors；TPO 軸線特別之處，是它碰得到更早期的 HSC/HSPC。</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ===== TPO ===== -->
+<section class="sec" id="s-tpo">
+  <div class="sec-label">Part 1 · Thrombopoietic growth factors</div>
+  <h2 class="rev">TPO 是什麼？它不是只管血小板</h2>
+  <p class="lead rev"><code>Thrombopoietin (TPO)</code> 是由肝臟為主恆定合成的 glycoprotein hormone，受體是 <code>c-MPL</code>。它調控 megakaryopoiesis，也影響 primitive HSC / progenitor cells 的 survival 與 self-renewal。</p>
+
+  <div class="stat-row rev">
+    <div class="stat-box"><span class="num">70</span><span class="lbl">kDa glycoprotein hormone<br/>半衰期約 20-30 小時</span></div>
+    <div class="stat-box"><span class="num" style="font-size:1.85rem">肝臟</span><span class="lbl">主要由 hepatocytes<br/>以恆定速率合成</span></div>
+    <div class="stat-box"><span class="num" style="font-size:1.85rem">c-MPL</span><span class="lbl">受體位於 MK/platelets<br/>也位於 HSC/HSPC</span></div>
+  </div>
+
+  <div class="prose rev">
+    <p>血漿 TPO 濃度的重點不是「肝臟看到血小板少就多做」，而是下游細胞會透過 c-MPL 把 TPO 攝取並降解。也就是說，血小板與 megakaryocyte 的總質量越少，TPO 被消耗越少，血中 TPO 越高。</p>
+  </div>
+
+  <div class="sim-box rev">
+    <h3>互動：TPO 調控模擬器</h3>
+    <p class="hint">拖動滑桿調整血小板數量，觀察血漿 TPO 如何跟著「消耗量」反向變化。</p>
+    <div class="slider-row">
+      <label>血小板數量</label>
+      <input type="range" id="plSlider" min="0" max="100" value="50" oninput="simTPO()">
+      <span class="slider-val" id="plVal">150,000 /μL</span>
+    </div>
+    <div class="result-row">
+      <span class="rl">血小板</span>
+      <div class="bar-track"><div class="bar-fill plt" id="plBar" style="width:50%"></div></div>
+      <span class="rv" id="plNum">150k</span>
+    </div>
+    <div class="result-row">
+      <span class="rl">血漿 TPO</span>
+      <div class="bar-track"><div class="bar-fill tpo" id="tpoBar" style="width:50%"></div></div>
+      <span class="rv" id="tpoNum">正常範圍</span>
+    </div>
+    <div>
+      <span class="scenario-tag norm" id="scTag">正常狀態</span>
+      <span class="scenario-desc" id="scDesc">→ 正常：血小板透過 c-MPL 消耗 TPO，維持平衡</span>
+    </div>
+  </div>
+
+  <div class="callout rev">
+    <strong>剪報重點：</strong>在 AA 中，megakaryocytes 和 platelets 都少，TPO 反而常常升高；因此「TPO 高」和「TPO 訊號有效」不是同一件事。
+  </div>
+  <div class="source-note rev">來源：Wolber & Jelkmann, 2002；Clinical applications of thrombopoietic growth factors - UpToDate。</div>
+</section>
+
+<hr class="div">
+
+<!-- ===== RECEPTOR ===== -->
+<section class="sec" id="s-receptor">
+  <div class="sec-label">Part 1-1 · c-MPL and TPO-RA</div>
+  <h2 class="rev">TPO receptor agonists：同一個受體，不同入口</h2>
+  <p class="lead rev">TPO receptor agonists 分成 peptide 類與 non-peptide 類。兩者都啟動 c-MPL，但結合位置不同，這正是 eltrombopag 在 AA 機轉推論上最重要的地方。</p>
+
+  <div class="image-frame rev">
+    <img src="./ref/the-thrombopoietin-receptor-fig1.png" alt="Mechanisms of TPO receptor activation showing extracellular and transmembrane agonist binding sites">
+    <div class="caption">Varghese et al. Figure 1：TPO / romiplostim 和 eltrombopag 對 TPO receptor 的啟動位置不同。</div>
+  </div>
+
+  <table class="mini-table rev">
+    <thead>
+      <tr>
+        <th></th>
+        <th>Peptide TPO-RA</th>
+        <th>Non-peptide TPO-RA</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>代表藥物</td>
+        <td><b>Romiplostim</b>：TPO-mimetic peptide fused to Fc，常稱 peptibody。</td>
+        <td><b>Eltrombopag</b>：small-molecule、口服 TPO receptor agonist；同類還有 avatrombopag、lusutrombopag。</td>
+      </tr>
+      <tr>
+        <td>結合位置</td>
+        <td>主要結合 <code>c-MPL</code> extracellular domain，較接近模仿 endogenous TPO。</td>
+        <td>結合 <code>c-MPL</code> transmembrane / juxtamembrane 區域，與 endogenous TPO 位點不同。</td>
+      </tr>
+      <tr>
+        <td>與 AA 的連結</td>
+        <td>仍可刺激 c-MPL，但不是這份 paper 的主角。</td>
+        <td>因結合位置不同，可能在 endogenous TPO 已高、且 IFN-γ 干擾外側結合時，仍重新打開造血訊號。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout rev">
+    <strong>帶回本報告：</strong>Eltrombopag 不是「多給一點 TPO」，而是用小分子從 receptor 的 transmembrane domain 進入，這讓它在 AA 的高 TPO、高 IFN-γ 環境裡有解釋力。
+  </div>
+  <div class="source-note rev">來源：Clinical applications of thrombopoietic growth factors - UpToDate；Varghese et al., 2017；Eltrombopag in aplastic anaemia。</div>
+</section>
+
+<hr class="div">
+
+<!-- ===== ELTROMBOPAG ===== -->
+<section class="sec" id="s-drug">
+  <div class="sec-label">Part 2 · Eltrombopag</div>
+  <h2 class="rev">為什麼 TPO 已經很高，eltrombopag 還可能有效？</h2>
+  <p class="lead rev">AA 的病灶是 autoimmune T-cell / IFN-γ-mediated HSC injury。問題不是 TPO 不夠，而是在發炎環境下，endogenous TPO 與 c-MPL 的正常互動可能被干擾。</p>
+
+  <div class="big-quote rev">「Aplastic anemia 的矛盾，不是缺 TPO，而是 TPO 訊號傳不進殘存的 HSPC。」</div>
+
+  <div class="two-col rev">
+    <div class="col-card">
+      <h4>AA 病灶</h4>
+      <p>Severe aplastic anemia 的核心是 stem / progenitor compartment 被免疫破壞。過去加入 G-CSF、erythropoietin 多半沒有明顯改善，因為目標細胞階段太晚。</p>
+    </div>
+    <div class="col-card green">
+      <h4>TPO 軸線的機會</h4>
+      <p><code>c-MPL</code> 也表現在 primitive HSC/HSPC，所以 TPO receptor agonist 理論上能影響三系造血，而不是只刺激末端 platelet production。</p>
+    </div>
+  </div>
+
+  <p class="rev" style="font-size:.88rem;color:var(--muted);margin-bottom:.5rem">點擊比較兩種結合方式：</p>
+  <div class="binding-grid rev">
+    <div class="bcard active" id="bc-tpo" onclick="showBind('tpo')">
+      <h4>Endogenous TPO / Romiplostim</h4>
+      <svg width="100" height="150" viewBox="0 0 100 150" style="display:block;margin:1rem auto" aria-hidden="true">
+        <rect x="35" y="15" width="30" height="28" rx="5" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+        <text x="50" y="33" text-anchor="middle" font-size="8" fill="#1e40af">Extracell.</text>
+        <rect x="40" y="46" width="20" height="55" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1.2"/>
+        <text x="50" y="77" text-anchor="middle" font-size="7" fill="#6b7280">TM</text>
+        <rect x="35" y="104" width="30" height="22" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+        <text x="50" y="119" text-anchor="middle" font-size="7" fill="#9ca3af">Intracel.</text>
+        <circle cx="50" cy="12" r="12" fill="#3b82f6" opacity=".9"/>
+        <text x="50" y="16" text-anchor="middle" font-size="7.5" fill="white" font-weight="bold">TPO</text>
+        <line x1="50" y1="24" x2="50" y2="44" stroke="#3b82f6" stroke-width="1.5" stroke-dasharray="3,2"/>
+      </svg>
+      <p>從 <strong>extracellular domain</strong> 啟動；在 IFN-γ 高張環境下，這段互動可能被干擾。</p>
+    </div>
+    <div class="bcard" id="bc-elt" onclick="showBind('elt')">
+      <h4>Eltrombopag</h4>
+      <svg width="100" height="150" viewBox="0 0 100 150" style="display:block;margin:1rem auto" aria-hidden="true">
+        <rect x="35" y="15" width="30" height="28" rx="5" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+        <text x="50" y="33" text-anchor="middle" font-size="8" fill="#9ca3af">Extracell.</text>
+        <rect x="40" y="46" width="20" height="55" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+        <text x="50" y="77" text-anchor="middle" font-size="7" fill="#7f1d1d">TM</text>
+        <rect x="35" y="104" width="30" height="22" rx="4" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+        <text x="50" y="119" text-anchor="middle" font-size="7" fill="#9ca3af">Intracel.</text>
+        <rect x="5" y="62" width="32" height="14" rx="4" fill="#b91c1c"/>
+        <text x="21" y="73" text-anchor="middle" font-size="7" fill="white" font-weight="bold">Eltro.</text>
+        <line x1="37" y1="69" x2="40" y2="69" stroke="#b91c1c" stroke-width="2"/>
+      </svg>
+      <p>結合在 <strong>transmembrane domain</strong>，不與 endogenous TPO 競爭同一外側位點。</p>
+    </div>
+  </div>
+
+  <div id="bind-detail" class="rev">
+    <strong>Endogenous TPO / Romiplostim</strong><br><br>
+    主要從 extracellular domain 啟動 c-MPL。這能解釋一般 megakaryopoiesis，但在 AA 的 IFN-γ 高張環境中，外側 TPO-c-MPL 互動可能被干擾。
+  </div>
+  <div class="source-note rev">來源：Eltrombopag in aplastic anaemia；Alvarado et al., Blood 2019；RACE paper discussion。</div>
+</section>
+
+<hr class="div">
+
+<!-- ===== PAPER LOGIC ===== -->
+<section class="sec" id="s-paper">
+  <div class="sec-label">Part 3 · Paper logic</div>
+  <h2 class="rev">RACE trial 為什麼值得做？</h2>
+  <p class="lead rev">標準 IST 是 horse ATG + cyclosporine，但大約只有三分之二病人有反應，且反應速度與 complete response 深度會影響長期預後。</p>
+
+  <div class="two-col rev">
+    <div class="col-card">
+      <h4>舊問題</h4>
+      <p>過去把其他 growth factors 或第三種免疫抑制藥加進標準 IST，多半沒有明顯改善 SAA 的 hematologic response。</p>
+    </div>
+    <div class="col-card green">
+      <h4>轉機</h4>
+      <p>Refractory SAA phase 2 試驗中，<code>17/43 (40%)</code> 對 eltrombopag 有血液學反應，其中 <code>7</code> 人達到 trilineage response。</p>
+    </div>
+  </div>
+
+  <div class="callout rev">
+    <strong>paper 的邏輯：</strong>IST 負責減少 immune attack；eltrombopag 負責把殘存造血撐住並擴大回復機會。兩者不是互相取代，而是互補。
+  </div>
+  <div class="source-note rev">來源：Eltrombopag in aplastic anaemia；Eltrombopag Added to Immunosuppression in Severe。</div>
+</section>
+
+<hr class="div">
+
+<!-- ===== RACE TRIAL ===== -->
+<section class="sec" id="s-race">
+  <div class="sec-label">Part 3-1 · Clinical evidence</div>
+  <h2 class="rev">RACE trial：更快、更深的反應</h2>
+  <p class="lead rev">Peffault de Latour et al. 在 <em>NEJM</em> 2022 發表的 RACE trial，是 prospective, open-label, multicenter, randomized phase 3 trial。</p>
+
+  <div class="two-col rev">
+    <div class="col-card blue">
+      <h4>設計</h4>
+      <p>收案 untreated severe / very severe aplastic anemia，年齡 ≥15 歲，不適合直接 front-line HSCT。隨機分成 IST alone 與 IST + eltrombopag。</p>
+    </div>
+    <div class="col-card soft">
+      <h4>Endpoint</h4>
+      <p>Primary endpoint 是 3 個月 hematologic complete response。早期且較深的反應與後續臨床預後相關。</p>
+    </div>
+  </div>
+
+  <div class="chart-box rev" id="raceChartBox">
+    <h3>RACE trial 關鍵結果</h3>
+    <p class="ch-sub">橫軸最大值以 70% 視覺化，方便比較比例差距。</p>
+
+    <div class="bar-group">
+      <div class="bar-group-lbl">3 個月<br>Complete Response</div>
+      <div class="bars">
+        <div class="brow"><div class="bar ist" id="b1" data-w="14.3">10%</div><span class="bar-ann">IST alone</span></div>
+        <div class="brow"><div class="bar combo" id="b2" data-w="31.4">22%</div><span class="bar-ann">IST + eltrombopag</span></div>
+      </div>
+    </div>
+
+    <div class="bar-group">
+      <div class="bar-group-lbl">6 個月<br>Overall Response</div>
+      <div class="bars">
+        <div class="brow"><div class="bar ist" id="b3" data-w="58.6">41%</div><span class="bar-ann">IST alone</span></div>
+        <div class="brow"><div class="bar combo" id="b4" data-w="97.1">68%</div><span class="bar-ann">IST + eltrombopag</span></div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <div class="leg-item"><div class="leg-dot" style="background:#9ca3af"></div>IST alone</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#b91c1c"></div>IST + eltrombopag</div>
+    </div>
+  </div>
+
+  <div class="stat-row rev">
+    <div class="stat-box"><span class="num">8.8</span><span class="lbl">IST alone<br>median time to first response（月）</span></div>
+    <div class="stat-box" style="border-color:var(--red)"><span class="num">3.0</span><span class="lbl">IST + eltrombopag<br>median time to first response（月）</span></div>
+    <div class="stat-box"><span class="num" style="font-size:1.7rem">34%→46%</span><span class="lbl">event-free survival<br>中位追蹤 24 個月</span></div>
+  </div>
+
+  <div class="callout rev">
+    <strong>怎麼解讀？</strong> 加上 eltrombopag 後，不只是「比較多人有效」，而是反應更快、更深；severe adverse events 兩組相近，沒有明顯額外毒性訊號。
+  </div>
+  <div class="source-note rev">來源：Peffault de Latour et al., <em>N Engl J Med</em> 2022。</div>
+</section>
+
+<hr class="div">
+
+<!-- ===== MECHANISM ===== -->
+<section class="sec" id="s-mech">
+  <div class="sec-label">Part 4 · Mechanism integration</div>
+  <h2 class="rev">IFN-γ 與 TPO receptor：把臨床結果接回機轉</h2>
+  <p class="lead rev">RACE paper discussion 的關鍵推論是：eltrombopag 可能先把 hematopoiesis 撐住，替 immunosuppression 爭取時間，讓 immune attack 逐漸下降。</p>
+
+  <div class="image-frame rev">
+    <img src="./ref/INFr and TPO R.jpg" alt="IFN-gamma inhibits TPO-c-MPL signaling while eltrombopag bypasses the inhibition">
+    <div class="caption">IFN-γ 會干擾 TPO 與 c-MPL 的完整結合；eltrombopag 由不同位置啟動 receptor，因此可能繞過這個抑制。</div>
+  </div>
+
+  <div class="mech-steps">
+    <div class="mech-step rev">
+      <div class="mech-num">1</div>
+      <div class="mech-content">
+        <h4>自體免疫攻擊 HSC/HSPC</h4>
+        <p>T-cell / IFN-γ-mediated injury 讓 residual HSC / progenitor pool 下降，形成 pancytopenia。</p>
+      </div>
+    </div>
+    <div class="mech-step rev">
+      <div class="mech-num">2</div>
+      <div class="mech-content">
+        <h4>IFN-γ 讓 endogenous TPO 訊號變差</h4>
+        <p>即使 AA 病人體內 TPO 偏高，IFN-γ 仍可能干擾 TPO 與 c-MPL 的正常互動，使 TPO-induced signaling 下降。</p>
+      </div>
+    </div>
+    <div class="mech-step rev">
+      <div class="mech-num">3</div>
+      <div class="mech-content">
+        <h4>IST 壓免疫，eltrombopag 撐造血</h4>
+        <p>Horse ATG + cyclosporine 降低 immune attack；eltrombopag 結合 c-MPL transmembrane domain，維持 HSPC survival and expansion。</p>
+      </div>
+    </div>
+    <div class="mech-step rev">
+      <div class="mech-num">4</div>
+      <div class="mech-content">
+        <h4>Multilineage hematopoiesis 回復</h4>
+        <p>兩條腿並進，解釋 RACE trial 中更高 CR/ORR、更早 first response 的臨床結果。</p>
+      </div>
+    </div>
+  </div>
+  <div class="source-note rev">來源：Alvarado et al., Blood 2019；Eltrombopag Added to Immunosuppression in Severe；UpToDate 剪報。</div>
+</section>
+
+<!-- ===== QUIZ 1 ===== -->
+<section class="quiz-sec">
+  <div class="quiz-inner">
+    <div class="q-kicker">國考題補充（一）</div>
+    <h3>TPO-RA 的分類</h3>
+    <p class="q-src">醫師二 第58題 · 114年國考</p>
+    <p class="q-text">臨床上針對血小板缺乏症（thrombocytopenia），目前有血小板生成素（thrombopoietin）相關藥物可加以運用，下列敘述<strong>何者錯誤</strong>？</p>
+    <div class="q-opts" id="q1">
+      <button class="q-opt" onclick="ans('q1','A','A')"><span class="ok">A</span>romiplostim 及 eltrombopag 均為 G-CSF 受體致效劑</button>
+      <button class="q-opt" onclick="ans('q1','B','A')"><span class="ok">B</span>口服 eltrombopag 適用於初期干擾素治療且患有血小板缺乏症的 C 肝病人</button>
+      <button class="q-opt" onclick="ans('q1','C','A')"><span class="ok">C</span>eltrombopag 可能有嚴重肝毒性，須進行病況監控</button>
+      <button class="q-opt" onclick="ans('q1','D','A')"><span class="ok">D</span>thrombopoietin 及 interleukin-11 均為內生性血小板生成之調節成分</button>
+    </div>
+    <div class="q-exp" id="q1-exp">
+      <strong>答案：A</strong><br>Romiplostim 與 eltrombopag 都是 <strong>TPO receptor agonists (TPO-RA)</strong>，作用在 <code>c-MPL</code>，不是 G-CSF receptor。Eltrombopag 結合 transmembrane domain；romiplostim 主要從 extracellular domain 啟動。
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUIZ 2 ===== -->
+<section class="quiz-sec alt">
+  <div class="quiz-inner">
+    <div class="q-kicker">國考題補充（二）</div>
+    <h3>慢性 ITP 的治療門檻</h3>
+    <p class="q-src">醫學三 第39題 · 114年國考</p>
+    <p class="q-text">一位 30 歲女性，過去 5 年多次發現血小板低下，維持在 40,000/μL 左右，其他血球數目及白血球分類無異常，無藥物或毒物曝露史，無主觀不適。以下關於此病人最可能疾病的診斷與治療，<strong>何者錯誤</strong>？</p>
+    <div class="q-opts" id="q2">
+      <button class="q-opt" onclick="ans('q2','A','A')"><span class="ok">A</span>雖然病人沒有明顯出血，但為了預防出血，仍需給予類固醇以提升血小板至 100,000/μL 以上</button>
+      <button class="q-opt" onclick="ans('q2','B','A')"><span class="ok">B</span>此病人不需要立即安排骨髓切片</button>
+      <button class="q-opt" onclick="ans('q2','C','A')"><span class="ok">C</span>皮下注射 romiplostim 或口服 eltrombopag 常可有效提升此類病人血小板數量</button>
+      <button class="q-opt" onclick="ans('q2','D','A')"><span class="ok">D</span>此病人周邊血液血球型態與分化一般正常，但偶有較大的 platelets</button>
+    </div>
+    <div class="q-exp" id="q2-exp">
+      <strong>答案：A</strong><br>ITP 無症狀患者若血小板約 40k，通常不需要積極治療到 100k；治療門檻多和血小板數低於 30k 或出血症狀相關。Romiplostim 與 eltrombopag 是 ITP 常見第二線治療。
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ===== TAKE HOME ===== -->
+<section class="sec" id="s-takehome">
+  <div class="sec-label">Take-home message</div>
+  <h2 class="rev">最後記住四件事</h2>
+  <div class="th-grid">
+    <div class="th-item rev"><div class="th-num">1</div><div class="th-text">TPO receptor agonist 在 aplastic anemia 的意義不是「升 platelet」，而是它可能直接刺激殘存的 <code>HSC/HSPC</code>。</div></div>
+    <div class="th-item rev"><div class="th-num">2</div><div class="th-text">Eltrombopag 是口服 non-peptide TPO-RA，結合 <code>c-MPL</code> transmembrane domain，與 endogenous TPO 的外側位點不同。</div></div>
+    <div class="th-item rev"><div class="th-num">3</div><div class="th-text">RACE trial 顯示 IST + eltrombopag 帶來更快、更深的 hematologic response，且沒有明顯額外 severe adverse event 訊號。</div></div>
+    <div class="th-item rev"><div class="th-num">4</div><div class="th-text">最合理的整合模型是：<strong>IST 打免疫，eltrombopag 撐造血</strong>。兩者互補，解釋聯合治療優於單純 IST。</div></div>
+  </div>
+
+  <h2 class="rev" style="font-size:clamp(1.45rem,3vw,2rem);margin-top:3rem">References</h2>
+  <ol class="refs rev">
+    <li>Kuter, D. J. <em>Clinical applications of thrombopoietic growth factors</em>. UpToDate.</li>
+    <li>Wolber, E.-M., &amp; Jelkmann, W. (2002). Thrombopoietin: The novel hepatic hormone. <em>News in Physiological Sciences</em>, 17, 6-10. https://doi.org/10.1152/physiologyonline.2002.17.1.6</li>
+    <li>Desmond, R., Townsley, D. M., Dunbar, C., &amp; Young, N. S. (2015). Eltrombopag in aplastic anaemia. <em>Seminars in Hematology</em>, 52(1), 31-37.</li>
+    <li>Alvarado, L. J., et al. (2019). Eltrombopag maintains human hematopoietic stem and progenitor cells under inflammatory conditions mediated by IFN-γ. <em>Blood</em>, 133(19), 2043-2055.</li>
+    <li>Peffault de Latour, R., Kulasekararaj, A., Iacobelli, S., et al. (2022). Eltrombopag added to immunosuppression in severe aplastic anemia. <em>New England Journal of Medicine</em>, 386, 11-23.</li>
+    <li>Varghese, L. N., Defour, J.-P., Pecquet, C., &amp; Constantinescu, S. N. (2017). The thrombopoietin receptor. <em>Frontiers in Endocrinology</em>, 8, 59.</li>
+  </ol>
+</section>
+
+<footer>
+  <p>0423 小組討論 · Eltrombopag in Severe Aplastic Anemia</p>
+  <p style="margin-top:.4rem">Updated from the latest clipping-based Slidev content · standalone interactive page</p>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('prog').style.width=(window.scrollY/h*100)+'%';
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('on');
+  });
+},{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+
+// Chart reveal
+const chartObs=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){animateBars();chartObs.disconnect();}
+},{threshold:.3});
+const chartBox=document.getElementById('raceChartBox');
+if(chartBox) chartObs.observe(chartBox);
+
+function animateBars(){
+  ['b1','b2','b3','b4'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    setTimeout(()=>{ el.style.width=el.dataset.w+'%'; },i*220);
+  });
+}
+
+// TPO Simulator
+function simTPO(){
+  const v=+document.getElementById('plSlider').value;
+  let plCount,plLabel,tpoW,tpoLabel,sc,scDesc;
+
+  if(v<18){
+    plCount=Math.round(v*800);
+    plLabel=plCount.toLocaleString()+' /μL';
+    tpoW=Math.max(5,95-v*2);
+    tpoLabel='極高（AA 範圍）';
+    sc='aa'; scDesc='→ SAA：血小板極少，TPO 消耗量低，血漿 TPO 異常偏高';
+  } else if(v<78){
+    plCount=Math.round(v*3000);
+    plLabel=plCount.toLocaleString()+' /μL';
+    tpoW=Math.max(20,70-v*0.4);
+    tpoLabel='正常範圍';
+    sc='norm'; scDesc='→ 正常：血小板透過 c-MPL 消耗 TPO，維持平衡';
+  } else {
+    plCount=Math.round(150000+(v-78)*12000);
+    plLabel=plCount.toLocaleString()+' /μL';
+    tpoW=Math.max(5,55-v*0.45);
+    tpoLabel='偏低（ET 範圍）';
+    sc='et'; scDesc='→ ET：大量血小板消耗 TPO，血漿 TPO 反而偏低';
+  }
+
+  document.getElementById('plBar').style.width=v+'%';
+  document.getElementById('tpoBar').style.width=tpoW+'%';
+  document.getElementById('plVal').textContent=plLabel;
+  document.getElementById('plNum').textContent=Math.round(plCount/1000)+'k';
+  document.getElementById('tpoNum').textContent=tpoLabel;
+
+  const tag=document.getElementById('scTag');
+  tag.className='scenario-tag '+sc;
+  tag.textContent={aa:'Aplastic Anemia',norm:'正常狀態',et:'Essential Thrombocythemia'}[sc];
+  document.getElementById('scDesc').textContent=scDesc;
+}
+
+// Binding card toggle
+function showBind(type){
+  document.getElementById('bc-tpo').classList.toggle('active',type==='tpo');
+  document.getElementById('bc-elt').classList.toggle('active',type==='elt');
+  const detail=document.getElementById('bind-detail');
+  if(type==='elt'){
+    detail.innerHTML='<strong>Eltrombopag</strong><br><br>結合 c-MPL 的 transmembrane / juxtamembrane 區域，與 endogenous TPO 不競爭同一外側位點。這讓它可能繞過 IFN-γ 對 TPO-c-MPL extracellular interaction 的干擾，維持 HSPC survival signaling。';
+  } else {
+    detail.innerHTML='<strong>Endogenous TPO / Romiplostim</strong><br><br>主要從 extracellular domain 啟動 c-MPL。這能解釋一般 megakaryopoiesis，但在 AA 的 IFN-γ 高張環境中，外側 TPO-c-MPL 互動可能被干擾。';
+  }
+}
+
+// Quiz
+function ans(qid,chosen,correct){
+  const btns=document.querySelectorAll('#'+qid+' .q-opt');
+  const keys=['A','B','C','D'];
+  btns.forEach((btn,i)=>{
+    btn.disabled=true;
+    if(keys[i]===correct) btn.classList.add('correct');
+    else if(keys[i]===chosen) btn.classList.add('wrong');
+  });
+  const exp=document.getElementById(qid+'-exp');
+  if(exp) exp.classList.add('show');
+}
+</script>
+</body>
+</html>
